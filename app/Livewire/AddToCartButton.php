@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class AddToCartButton extends Component
@@ -10,7 +11,11 @@ class AddToCartButton extends Component
 
     public function add()
     {
-        dd($this->id);
+        if(auth()->user()) {
+            dd("logged in");
+        }else{
+            $this->dispatch('add-to-cart', id: $this->id);
+        }
     }
 
     public function render()

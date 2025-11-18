@@ -5,7 +5,7 @@
         <p>{{ $product->description }}</p>
         <div class="flex justify-between">
             <p class="text-red-400">{{ $product->price }} ریال</p>
-            <livewire:add-to-cart-button>
+            <livewire:add-to-cart-button :id="$product->id">
         </div>
     </div>
 </div>

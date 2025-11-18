@@ -4,8 +4,13 @@
             {{ $siteName }}
         </div>
         <div class="hidden lg:flex lg:gap-2">
-            <button class="bg-red-300 px-4 py-1 rounded-full text-white">سبد خرید</button>
-            <button class="bg-red-300 px-4 py-1 rounded-full text-white">حساب کاربری</button>
+            <button wire:click='viewCart' wire:navigate class="cursor-pointet bg-red-300 px-4 py-1 rounded-full text-white">
+                سبد خرید
+                <span id="cartbtn1" wire:ignore></span>
+            </button>
+            <button class="bg-red-300 px-4 py-1 rounded-full text-white">
+                <a href="/login" wire:navigate>حساب کاربری</a>
+            </button>
         </div>  
         <div id="bars" class="cursor-pointer lg:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -18,8 +23,13 @@
             </svg>
 
             <div class="mt-8 flex flex-col justify-center items-center gap-4">
-                <button class="bg-red-300 px-4 py-1 rounded-full text-white">سبد خرید</button>
-                <button class="bg-red-300 px-4 py-1 rounded-full text-white">حساب کاربری</button>
+                <button wire:click='viewCart' wire:navigate class="cursor-pointet bg-red-300 px-4 py-1 rounded-full text-white">
+                    سبد خرید
+                    <span id="cartbtn2" wire:ignore></span>
+                </button>
+                <button class="bg-red-300 px-4 py-1 rounded-full text-white">
+                    <a href="/login" wire:navigate>    حساب کاربری</a>
+                </button>
             </div>
         </div>
     </nav>
@@ -45,6 +55,21 @@
 
     bars.addEventListener("click", ()=> {
         humberger.classList.remove("hidden")
+    })
+
+    $wire.on('counter-update', () => {
+        let items = localStorage.getItem("cartItems")
+        items = JSON.parse(items)
+        
+        let itemsCount = items.length
+        
+        
+        let cartbtn1 = document.querySelector("#cartbtn1")
+        let cartbtn2 = document.querySelector("#cartbtn2")
+        
+        cartbtn1.textContent = String(itemsCount)
+        cartbtn2.textContent = String(itemsCount)
+        
     })
 </script>
 @endscript
