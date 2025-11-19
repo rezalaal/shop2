@@ -27,6 +27,12 @@ class NavBar extends Component
         $this->siteName = $settings->value ?? 'site name';
 
     }
+
+    public function logoff()
+    {
+        auth()->logout();
+        return redirect()->to('/login');
+    }
     public function render()
     {
         return view('livewire.nav-bar');

@@ -20,7 +20,9 @@ class ProductFactory extends Factory
             'name' => fake()->words(2, true),
             'description' => fake()->words(5, true),
             'price' => fake()->numberBetween(10,1000),
-            'category_id' => fake()->numberBetween(1,4)
+            'category_id' => fake()->numberBetween(1,4),
+            'full_description' => fake()->paragraph(5),
+            'details' => fake()->paragraph(8)
         ];
     }
 }

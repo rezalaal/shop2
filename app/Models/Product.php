@@ -20,4 +20,14 @@ class Product extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function attributes()
+    {
+        return $this->belongsToMany(AttributeValue::class, 'product_attribute');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

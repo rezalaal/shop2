@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('description');
+            $table->text('full_description')->nullable();
+            $table->text('details')->nullable();
             $table->integer('price');
             $table->foreignId("category_id")->constrained()->cascadeOnDelete();
             $table->timestamps();

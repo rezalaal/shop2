@@ -1,15 +1,26 @@
 <div>
     <h1 class="mt-4 text-center font-black">Login</h1>
+    
     <form wire:submit='login' class="flex flex-col bg-white p-4 m-4 rounded-lg gap-4 lg:w-[30%] lg:mx-auto">
         <div class="flex flex-col">
-            <label class="text-sm text-amber-800 px-1" for="username">نام کاربری: </label>
-            <input class="py-1 px-2 rounded" type="text" placeholder="Username" wire:model='username'>
+            <label class="text-sm text-amber-800 px-1" for="username"> ایمیل: </label>
+            <input class="py-1 px-2 rounded" type="text" placeholder=" ایمیل" wire:model='email'>
+            <div class="text-red-400 text-xs">@error('email') {{ $message }} @enderror</div>
         </div>
         <div class="flex flex-col">
             <label class="text-sm text-amber-800 px-1" for="password">کلمه عبور:</label>
-            <input class="py-1 px-2 rounded" type="password" placeholder="Password" wire:model='password'>
+            <input class="py-1 px-2 rounded" type="password" placeholder="کلمه عبور" wire:model='password'>
+            <div class="text-red-400 text-xs">@error('email') {{ $message }} @enderror</div>
         </div>
-        <button type="submit" class="bg-sky-800 text-white py-1 rounded shadow-sm cursor-pointer">ورود</button>
+        <button type="submit" class="bg-sky-800 text-white py-1 rounded shadow-sm cursor-pointer">
+            <span wire:loading.remove>ورود</span>
+            <span wire:loading>لطفا کمی صبر کنید</span>
+        </button>
+        @session('error')
+            <h3 class="mt-1 text-center text-red-500 text-sm">
+                {{ session('error') }}
+            </h3>
+        @endsession
         <a href="/signup" class="text-xs text-sky-800 cursor-pointer">ثبت نام کنید</a>
     </form>
     

@@ -1,7 +1,7 @@
 <div>
     <nav class="flex justify-between p-4 border-b-1 shadow-lg bg-white">
         <div class="text-lg font-bold">
-            {{ $siteName }}
+            {{ $siteName }}            
         </div>
         <div class="hidden lg:flex lg:gap-2">
             <button wire:click='viewCart' wire:navigate class="cursor-pointet bg-red-300 px-4 py-1 rounded-full text-white">
@@ -27,9 +27,17 @@
                     سبد خرید
                     <span id="cartbtn2" wire:ignore></span>
                 </button>
-                <button class="bg-red-300 px-4 py-1 rounded-full text-white">
-                    <a href="/login" wire:navigate>    حساب کاربری</a>
+                @guest
+                <button class="bg-red-300 px-4 py-1 rounded-full text-white">                    
+                    <a href="/login" wire:navigate>    حساب کاربری</a>                    
                 </button>
+                @endguest
+                @auth
+                    <p class="text-sm">خوش آمدید {{ auth()->user()->name}}</p>
+                    <button wire:click='logoff' class="bg-red-300 px-4 py-1 rounded-full text-white">                    
+                        خروج
+                    </button>
+                @endauth
             </div>
         </div>
     </nav>
