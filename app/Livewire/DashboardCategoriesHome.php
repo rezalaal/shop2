@@ -13,9 +13,12 @@ class DashboardCategoriesHome extends Component
     use WithPagination;
 
     public $newForm = false;
+    public $editModal = false;
     
     #[Validate('required')]
     public $title;
+
+    public $category;
 
     public function toggleNew()
     {
@@ -35,6 +38,30 @@ class DashboardCategoriesHome extends Component
     public function delete($id)
     {
         Category::find($id)->delete();
+    }
+
+    public function edit($id)
+    {
+        $this->category = Category::find($id);
+        if($this->category) {
+            $this->title = $this->category->title;
+            $this->editModal = true;
+        }
+    }
+
+    public function closeEditModal()
+    {
+        $this->editModal = false;
+    }
+
+    public function update()
+    {
+        $this->validate();
+        Category::find($this->category->id)->update([
+            'title' => $this->title
+        ]);
+        $this->reset();
+        $this->editModal = false;
     }
 
     #[Layout('components.layouts.dashboard')]

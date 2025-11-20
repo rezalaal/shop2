@@ -9,7 +9,9 @@
             <li>
                 <a href="/dashboard/categories">دسته بندی ها</a>
             </li>
-            <li>Posts</li>
+            <li>
+                <a href="/dashboard/products">محصولات</a>
+            </li>
             <li>Attributes</li>
             <li>Users</li>
             <li>Logout</li>
